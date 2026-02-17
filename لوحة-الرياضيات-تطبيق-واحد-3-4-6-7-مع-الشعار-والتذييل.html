@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الرياضيات التفاعلية | (٣-٤-٦-٧)</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Cairo', sans-serif; background-color: #f0f9ff; }
+    .font-tajawal { font-family: 'Tajawal','Cairo',sans-serif; }
+
+    .card { transition: all 0.3s ease; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+
+    .correct-answer { animation: celebrate 0.55s ease; }
+    @keyframes celebrate {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); background-color: #def7ec; }
+      100% { transform: scale(1); }
+    }
+    button:active { transform: scale(0.97); }
+
+    /* Module + Tabs helpers */
+    .module-btn[aria-selected="true"] { background:#1d4ed8; color:white; border-color:#1d4ed8; }
+    .module-btn[aria-selected="false"] { background:white; color:#1d4ed8; border-color:#bfdbfe; }
+
+    .m34-tab-btn[aria-selected="true"] { background:#2563eb; color:white; border-color:#2563eb; }
+    .m34-tab-btn[aria-selected="false"] { background:white; color:#334155; border-color:#e2e8f0; }
+
+    .m67-btn-tab.active { background-color:#0284c7; color:white; }
+    .m67-tab-content { display:none; }
+    .m67-tab-content.active { display:block; }
+
+    .fact-triangle {
+      width: 0; height: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-bottom: 170px solid #e0f2fe;
+      position: relative;
+      margin: 0 auto;
+    }
+    .fact-num { position:absolute; font-weight:bold; font-size:1.25rem; color:#0369a1; }
+  </style>
+</head>
+
+<body class="p-4 md:p-8">
+
+  <!-- Global Header -->
+  <header class="max-w-5xl mx-auto text-center mb-6">
+    <div class="bg-white p-6 rounded-3xl shadow-sm border-2 border-blue-100">
+      <div class="flex flex-col items-center gap-4">
+        <div class="w-24 h-24 md:w-28 md:h-28 rounded-full bg-white ring-4 ring-blue-100 shadow-sm overflow-hidden">
+          <img data-brand-logo alt="شعار ملتقى التعليم التفاعلي" class="w-full h-full object-contain" />
+        </div>
+
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold text-blue-700 mb-2">لوحة الرياضيات التفاعلية 💡</h1>
+          <p class="text-gray-600 text-lg">تطبيق واحد يجمع مهارات القسمة والضرب للأعداد: ٣، ٤، ٦، ٧</p>
+          <p class="text-sm text-gray-500 mt-2">أي رقم تكتبه (عربي/إنجليزي) يتحول تلقائيًا إلى أرقام عربية ✅</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Module Switcher -->
+  <div class="max-w-5xl mx-auto mb-6">
+    <div class="bg-white border-2 border-blue-100 shadow-sm rounded-3xl p-4">
+      <div class="flex flex-wrap justify-center gap-2">
+        <button class="module-btn px-5 py-2 rounded-2xl border font-bold transition"
+                data-module="m34" aria-selected="true">
+          لوحة (٣ - ٤)
+        </button>
+        <button class="module-btn px-5 py-2 rounded-2xl border font-bold transition"
+                data-module="m67" aria-selected="false">
+          لوحة (٦ - ٧)
+        </button>
+      </div>
+      <p class="text-center text-gray-500 mt-3 text-sm">اختر اللوحة التي تريدها من الأعلى.</p>
+    </div>
+  </div>
+
+  <!-- =========================
+        MODULE (٣ - ٤)
+  ========================== -->
+  <section id="module-m34" class="module-panel max-w-5xl mx-auto space-y-6">
+
+    <!-- Tabs (٣-٤) -->
+    <div class="bg-white border-2 border-blue-100 shadow-sm rounded-3xl p-4">
+      <div class="flex flex-wrap justify-center gap-2">
+        <button class="m34-tab-btn px-4 py-2 rounded-xl border text-sm md:text-base font-bold transition"
+                data-tab="m34-tab1" aria-selected="true">
+          ١. القسمة السريعة
+        </button>
+        <button class="m34-tab-btn px-4 py-2 rounded-xl border text-sm md:text-base font-bold transition"
+                data-tab="m34-tab2" aria-selected="false">
+          ٢. العدد المفقود
+        </button>
+        <button class="m34-tab-btn px-4 py-2 rounded-xl border text-sm md:text-base font-bold transition"
+                data-tab="m34-tab3" aria-selected="false">
+          ٣. جدول الدوال
+        </button>
+        <button class="m34-tab-btn px-4 py-2 rounded-xl border text-sm md:text-base font-bold transition"
+                data-tab="m34-tab4" aria-selected="false">
+          ٤. المسائل اللفظية
+        </button>
+        <button class="m34-tab-btn px-4 py-2 rounded-xl border text-sm md:text-base font-bold transition"
+                data-tab="m34-tab5" aria-selected="false">
+          ٥. عائلة الحقائق
+        </button>
+      </div>
+      <p class="text-center text-gray-500 mt-3 text-sm">تنقّل بين التبويبات بسهولة.</p>
+    </div>
+
+    <!-- Panel 1: Quick Practice -->
+    <section id="m34-tab1" class="m34-tab-panel bg-white p-6 rounded-3xl shadow-sm border-2 border-blue-100">
+      <h2 class="text-2xl font-bold text-blue-600 mb-6 flex items-center gap-2">
+        <span>١. نواتج القسمة السريعة</span>
+        <span class="text-sm font-normal text-gray-500">(اضغط على البطاقة لتظهر الإجابة)</span>
+      </h2>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div onclick="toggleCardAnswer(this)" class="card cursor-pointer bg-blue-50 p-6 rounded-2xl text-center border border-blue-200">
+          <p class="text-2xl font-bold text-gray-700">٢٧ ÷ ٣</p>
+          <p class="answer hidden text-3xl font-bold text-blue-600 mt-2">٩</p>
+        </div>
+        <div onclick="toggleCardAnswer(this)" class="card cursor-pointer bg-blue-50 p-6 rounded-2xl text-center border border-blue-200">
+          <p class="text-2xl font-bold text-gray-700">١٨ ÷ ٣</p>
+          <p class="answer hidden text-3xl font-bold text-blue-600 mt-2">٦</p>
+        </div>
+        <div onclick="toggleCardAnswer(this)" class="card cursor-pointer bg-blue-50 p-6 rounded-2xl text-center border border-blue-200">
+          <p class="text-2xl font-bold text-gray-700">١٢ ÷ ٣</p>
+          <p class="answer hidden text-3xl font-bold text-blue-600 mt-2">٤</p>
+        </div>
+        <div onclick="toggleCardAnswer(this)" class="card cursor-pointer bg-blue-50 p-6 rounded-2xl text-center border border-blue-200">
+          <p class="text-2xl font-bold text-gray-700">٩ ÷ ٣</p>
+          <p class="answer hidden text-3xl font-bold text-blue-600 mt-2">٣</p>
+        </div>
+        <div onclick="toggleCardAnswer(this)" class="card cursor-pointer bg-blue-50 p-6 rounded-2xl text-center border border-blue-200">
+          <p class="text-2xl font-bold text-gray-700">١٢ ÷ ٤</p>
+          <p class="answer hidden text-3xl font-bold text-blue-600 mt-2">٣</p>
+        </div>
+        <div onclick="toggleCardAnswer(this)" class="card cursor-pointer bg-blue-50 p-6 rounded-2xl text-center border border-blue-200">
+          <p class="text-2xl font-bold text-gray-700">٣٦ ÷ ٤</p>
+          <p class="answer hidden text-3xl font-bold text-blue-600 mt-2">٩</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Missing Number -->
+    <section id="m34-tab2" class="m34-tab-panel hidden bg-white p-6 rounded-3xl shadow-sm border-2 border-green-100">
+      <h2 class="text-2xl font-bold text-green-600 mb-6">٢. الجبر: أوجد العدد المفقود</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="flex items-center gap-4 bg-green-50 p-4 rounded-xl">
+          <span class="text-2xl font-bold">٢١ ÷ ٣ = </span>
+          <input type="text" inputmode="numeric" oninput="checkAnswerM34(this, '٧')"
+                 placeholder="؟"
+                 class="w-16 h-12 text-center text-2xl font-bold rounded-lg border-2 border-green-200 focus:border-green-500 outline-none">
+          <span class="hint hidden text-green-600 font-bold">أحسنت!</span>
+        </div>
+
+        <div class="flex items-center gap-4 bg-green-50 p-4 rounded-xl">
+          <span class="text-2xl font-bold">١٥ ÷ ٣ = </span>
+          <input type="text" inputmode="numeric" oninput="checkAnswerM34(this, '٥')"
+                 placeholder="؟"
+                 class="w-16 h-12 text-center text-2xl font-bold rounded-lg border-2 border-green-200 focus:border-green-500 outline-none">
+          <span class="hint hidden text-green-600 font-bold">بطل!</span>
+        </div>
+
+        <div class="flex items-center gap-4 bg-green-50 p-4 rounded-xl">
+          <span class="text-2xl font-bold">٢٤ ÷ ٤ = </span>
+          <input type="text" inputmode="numeric" oninput="checkAnswerM34(this, '٦')"
+                 placeholder="؟"
+                 class="w-16 h-12 text-center text-2xl font-bold rounded-lg border-2 border-green-200 focus:border-green-500 outline-none">
+          <span class="hint hidden text-green-600 font-bold">رائع!</span>
+        </div>
+
+        <div class="flex items-center gap-4 bg-green-50 p-4 rounded-xl">
+          <span class="text-2xl font-bold">٨ ÷ ٤ = </span>
+          <input type="text" inputmode="numeric" oninput="checkAnswerM34(this, '٢')"
+                 placeholder="؟"
+                 class="w-16 h-12 text-center text-2xl font-bold rounded-lg border-2 border-green-200 focus:border-green-500 outline-none">
+          <span class="hint hidden text-green-600 font-bold">صحيح!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Function Table -->
+    <section id="m34-tab3" class="m34-tab-panel hidden bg-white p-6 rounded-3xl shadow-sm border-2 border-orange-100">
+      <h2 class="text-2xl font-bold text-orange-600 mb-6">٣. جدول الدوال (القاعدة: أقسم على ٤)</h2>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-center border-collapse">
+          <thead>
+            <tr class="bg-orange-500 text-white">
+              <th class="p-4 rounded-tr-xl border-l border-white">المدخلات (س)</th>
+              <th class="p-4 border-l border-white">٢٠</th>
+              <th class="p-4 border-l border-white">٢٤</th>
+              <th class="p-4 border-l border-white">٢٨</th>
+              <th class="p-4 rounded-tl-xl">٣٢</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bg-orange-50">
+              <td class="p-4 font-bold border-l border-orange-200">المخرجات (ص)</td>
+              <td class="p-4 border-l border-orange-200">
+                <button onclick="revealTableM34(this, '٥')" class="bg-white px-4 py-2 rounded-lg shadow-sm hover:bg-orange-100">؟</button>
+              </td>
+              <td class="p-4 border-l border-orange-200">
+                <button onclick="revealTableM34(this, '٦')" class="bg-white px-4 py-2 rounded-lg shadow-sm hover:bg-orange-100">؟</button>
+              </td>
+              <td class="p-4 border-l border-orange-200">
+                <button onclick="revealTableM34(this, '٧')" class="bg-white px-4 py-2 rounded-lg shadow-sm hover:bg-orange-100">؟</button>
+              </td>
+              <td class="p-4">
+                <button onclick="revealTableM34(this, '٨')" class="bg-white px-4 py-2 rounded-lg shadow-sm hover:bg-orange-100">؟</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Panel 4: Word Problems -->
+    <section id="m34-tab4" class="m34-tab-panel hidden bg-white p-6 rounded-3xl shadow-sm border-2 border-purple-100">
+      <h2 class="text-2xl font-bold text-purple-600 mb-6">٤. حل المسائل اللفظية</h2>
+
+      <div class="space-y-4">
+        <div class="bg-purple-50 p-5 rounded-2xl">
+          <p class="text-lg mb-3">🚌 حافلة بها صفين، كل صف ٢٠ مقعداً. كم حافلة نحتاج لتوفير ٢٠٠ مقعد؟</p>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-purple-600 font-bold underline mb-2">
+            عرض خطوات الحل
+          </button>
+          <div class="hidden bg-white p-4 rounded-xl border border-purple-200 mt-2 leading-8">
+            ١. سعة الحافلة: ٢٠ + ٢٠ = ٤٠ مقعداً.<br>
+            ٢. عدد الحافلات: ٢٠٠ ÷ ٤٠ = <span class="text-xl font-bold text-purple-700">٥ حافلات</span>
+          </div>
+        </div>
+
+        <div class="bg-purple-50 p-5 rounded-2xl">
+          <p class="text-lg mb-3">🍎 توزيع ٤٢ تفاحة على ٦ أطباق بالتساوي؟</p>
+          <button onclick="this.nextElementSibling.classList.toggle('hidden')" class="text-purple-600 font-bold underline mb-2">
+            عرض الحل
+          </button>
+          <div class="hidden bg-white p-4 rounded-xl border border-purple-200 mt-2 leading-8">
+            ٤٢ ÷ ٦ = <span class="text-xl font-bold text-purple-700">٧ تفاحات</span> في كل طبق.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 5: Fact Families -->
+    <section id="m34-tab5" class="m34-tab-panel hidden bg-white p-6 rounded-3xl shadow-sm border-2 border-red-100">
+      <h2 class="text-2xl font-bold text-red-600 mb-6">٥. عائلة الحقائق (٣٦، ٤، ٩)</h2>
+
+      <div class="flex flex-col items-center">
+        <div class="w-48 h-48 relative border-b-4 border-red-500 flex items-end justify-center">
+          <div class="absolute top-0 text-3xl font-bold text-red-600">٣٦</div>
+          <div class="absolute bottom-2 left-0 text-3xl font-bold text-gray-700">٤</div>
+          <div class="absolute bottom-2 right-0 text-3xl font-bold text-gray-700">٩</div>
+
+          <svg class="absolute inset-0 w-full h-full -z-10" viewBox="0 0 100 100">
+            <polygon points="50,10 5,90 95,90" fill="none" stroke="#fee2e2" stroke-width="2" />
+          </svg>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-4 text-xl">
+          <div class="bg-red-50 p-3 rounded-lg">٤ × ٩ = ٣٦</div>
+          <div class="bg-red-50 p-3 rounded-lg">٩ × ٤ = ٣٦</div>
+          <div class="bg-red-50 p-3 rounded-lg text-red-600 font-bold">٣٦ ÷ ٤ = ٩</div>
+          <div class="bg-red-50 p-3 rounded-lg text-red-600 font-bold">٣٦ ÷ ٩ = ٤</div>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- =========================
+        MODULE (٦ - ٧)
+  ========================== -->
+  <section id="module-m67" class="module-panel hidden max-w-5xl mx-auto space-y-6 font-tajawal">
+
+    <header class="text-center mb-2 bg-white p-6 rounded-3xl shadow-sm border-2 border-sky-100">
+      <div class="flex flex-col items-center gap-3">
+        <div class="w-20 h-20 rounded-full bg-white ring-4 ring-sky-100 shadow-sm overflow-hidden">
+          <img data-brand-logo alt="شعار ملتقى التعليم التفاعلي" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-sky-700 mb-1">لوحة القسمة التفاعلية</h2>
+          <p class="text-lg text-sky-600">القسمة على ٦ وعلى ٧</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs (٦-٧) -->
+    <div class="flex flex-wrap gap-2 mb-2 justify-center">
+      <button onclick="showTab67('learn')" id="tab67-learn"
+              class="m67-btn-tab active px-6 py-3 rounded-full bg-white shadow font-bold text-sky-700 hover:bg-sky-50 transition">
+        🔍 تعلم الاستراتيجيات
+      </button>
+      <button onclick="showTab67('practice')" id="tab67-practice"
+              class="m67-btn-tab px-6 py-3 rounded-full bg-white shadow font-bold text-sky-700 hover:bg-sky-50 transition">
+        📝 تدرب (الجداول)
+      </button>
+      <button onclick="showTab67('problems')" id="tab67-problems"
+              class="m67-btn-tab px-6 py-3 rounded-full bg-white shadow font-bold text-sky-700 hover:bg-sky-50 transition">
+        🌳 مسائل من الواقع
+      </button>
+      <button onclick="showTab67('quiz')" id="tab67-quiz"
+              class="m67-btn-tab px-6 py-3 rounded-full bg-white shadow font-bold text-sky-700 hover:bg-sky-50 transition">
+        🏆 تحدي الذكاء
+      </button>
+    </div>
+
+    <!-- Tab: Learn Strategies -->
+    <div id="content67-learn" class="m67-tab-content active space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-md border-r-4 border-green-500">
+          <h3 class="text-xl font-bold text-green-700 mb-4 flex items-center">
+            <span class="ml-2">🔳</span> استراتيجية الشبكات
+          </h3>
+          <p class="mb-4 text-gray-600">نوزع الكل على صفوف أو أعمدة متساوية.</p>
+          <div class="bg-gray-50 p-4 rounded-xl text-center">
+            <p class="font-bold text-lg mb-2 text-gray-700">٢٤ ÷ ٦ = ؟</p>
+            <div class="grid grid-cols-6 gap-2 w-fit mx-auto" id="network-grid"></div>
+            <p class="mt-4 text-green-600 font-bold" id="network-result">النتيجة: ٤ أعمدة</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-md border-r-4 border-orange-500">
+          <h3 class="text-xl font-bold text-orange-700 mb-4 flex items-center">
+            <span class="ml-2">🔗</span> الحقائق المترابطة
+          </h3>
+          <p class="mb-4 text-gray-600">استخدم الضرب لتجد ناتج القسمة.</p>
+          <div class="fact-triangle mb-4">
+            <div class="fact-num" style="top: 40px; left: -10px;">٤٢</div>
+            <div class="fact-num" style="top: 130px; left: -75px;">٦</div>
+            <div class="fact-num" style="top: 130px; left: 55px;">٧</div>
+          </div>
+          <div class="text-center space-y-1 bg-orange-50 p-3 rounded-lg">
+            <p class="font-bold text-orange-800">٦ × ٧ = ٤٢</p>
+            <p class="font-bold text-orange-800">٤٢ ÷ ٦ = ٧</p>
+            <p class="font-bold text-orange-800">٤٢ ÷ ٧ = ٦</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-md border-r-4 border-blue-500 w-full">
+        <h3 class="text-xl font-bold text-blue-700 mb-4 flex items-center">
+          <span class="ml-2">📉</span> الطرح المتكرر (العد التنازلي)
+        </h3>
+        <div class="flex flex-col items-center">
+          <p class="mb-4 text-gray-600 text-center">مثال: ٢٨ ÷ ٧ (نطرح ٧ في كل مرة حتى نصل للصفر)</p>
+          <div class="flex flex-wrap justify-center gap-4 text-center">
+            <div class="p-3 bg-blue-100 rounded-lg w-24">٢٨ - ٧<br><b class="text-blue-700">٢١</b></div>
+            <div class="p-3 bg-blue-100 rounded-lg w-24">٢١ - ٧<br><b class="text-blue-700">١٤</b></div>
+            <div class="p-3 bg-blue-100 rounded-lg w-24">١٤ - ٧<br><b class="text-blue-700">٧</b></div>
+            <div class="p-3 bg-blue-100 rounded-lg w-24">٧ - ٧<br><b class="text-blue-700 text-xl font-black">٠</b></div>
+          </div>
+          <p class="mt-4 font-bold text-lg text-blue-800">طرحنا ٤ مرات.. إذاً ٢٨ ÷ ٧ = ٤</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Practice Tables -->
+    <div id="content67-practice" class="m67-tab-content space-y-8">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+          <h3 class="text-xl font-bold text-purple-700 mb-4 text-center underline">آلة القسمة على ٦</h3>
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="bg-purple-100">
+                <th class="p-3 border">المدخلات (÷٦)</th>
+                <th class="p-3 border">المخرجات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-3 border font-bold">٣٦</td>
+                <td class="p-3 border">
+                  <input type="text" inputmode="numeric" data-answer="٦" oninput="arabicizeInput(this)"
+                         class="w-14 text-center border-2 border-purple-200 rounded p-1 font-bold" placeholder="؟">
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3 border font-bold">١٢</td>
+                <td class="p-3 border text-purple-600 font-black">٢</td>
+              </tr>
+              <tr>
+                <td class="p-3 border font-bold">٤٨</td>
+                <td class="p-3 border">
+                  <input type="text" inputmode="numeric" data-answer="٨" oninput="arabicizeInput(this)"
+                         class="w-14 text-center border-2 border-purple-200 rounded p-1 font-bold" placeholder="؟">
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3 border">
+                  <input type="text" inputmode="numeric" oninput="arabicizeInput(this)"
+                         class="w-20 text-center border-2 border-purple-200 rounded font-bold p-1" value="٦٠">
+                </td>
+                <td class="p-3 border font-bold">١٠</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-lg">
+          <h3 class="text-xl font-bold text-pink-700 mb-4 text-center underline">آلة القسمة على ٧</h3>
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="bg-pink-100">
+                <th class="p-3 border">المدخلات (÷٧)</th>
+                <th class="p-3 border">المخرجات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="p-3 border font-bold">٢٨</td>
+                <td class="p-3 border text-pink-600 font-black">٤</td>
+              </tr>
+              <tr>
+                <td class="p-3 border font-bold">٣٥</td>
+                <td class="p-3 border">
+                  <input type="text" inputmode="numeric" data-answer="٥" oninput="arabicizeInput(this)"
+                         class="w-14 text-center border-2 border-pink-200 rounded p-1 font-bold" placeholder="؟">
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3 border font-bold">٦٣</td>
+                <td class="p-3 border">
+                  <input type="text" inputmode="numeric" data-answer="٩" oninput="arabicizeInput(this)"
+                         class="w-14 text-center border-2 border-pink-200 rounded p-1 font-bold" placeholder="؟">
+                </td>
+              </tr>
+              <tr>
+                <td class="p-3 border font-bold">٧</td>
+                <td class="p-3 border text-pink-600 font-black">١</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="text-center space-y-3">
+        <button onclick="checkTables67()"
+                class="bg-indigo-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-indigo-700 transition">
+          تحقق من إجاباتي
+        </button>
+        <div id="m67-table-feedback" class="hidden max-w-2xl mx-auto p-4 rounded-2xl font-bold text-center"></div>
+      </div>
+    </div>
+
+    <!-- Tab: Problems -->
+    <div id="content67-problems" class="m67-tab-content space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition flex flex-col items-center">
+          <div class="text-4xl mb-4">👥</div>
+          <h4 class="text-lg font-bold text-gray-800 mb-2">توزيع الطلاب</h4>
+          <p class="text-gray-600 text-center mb-4">يوجد ٥٤ طالباً نريد تقسيمهم إلى ٦ مجموعات متساوية. كم طالباً في كل مجموعة؟</p>
+          <button onclick="toggleById('ans1')" class="text-sky-600 font-bold hover:underline">أظهر الحل</button>
+          <div id="ans1" class="hidden mt-4 p-3 bg-sky-50 rounded text-sky-800 font-bold">الجملة: ٥٤ ÷ ٦ = ٩ طلاب</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition flex flex-col items-center border-t-4 border-green-500">
+          <div class="text-4xl mb-4">🌳</div>
+          <h4 class="text-lg font-bold text-gray-800 mb-2">زراعة الأشجار</h4>
+          <p class="text-gray-600 text-center mb-4">زُرعت ٥٦ شجرة جديدة. إذا كان مقابل كل شجرة مقطوعة تُزرع ٧ أشجار، فكم شجرة قُطعت؟</p>
+          <button onclick="toggleById('ans2')" class="text-green-600 font-bold hover:underline">أظهر الحل</button>
+          <div id="ans2" class="hidden mt-4 p-3 bg-green-50 rounded text-green-800 font-bold">الجملة: ٥٦ ÷ ٧ = ٨ أشجار</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Quiz -->
+    <div id="content67-quiz" class="m67-tab-content">
+      <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-amber-400 max-w-2xl mx-auto">
+        <h2 class="text-2xl font-bold text-amber-700 mb-6 text-center">🏆 تحدي الأذكياء السريع</h2>
+        <div id="quiz-area">
+          <p class="text-xl text-center mb-6" id="quiz-question">ما هو ناتج ٤٢ ÷ ٦؟</p>
+          <div class="grid grid-cols-2 gap-4">
+            <button onclick="handleQuiz67(6)" class="p-4 bg-gray-100 rounded-xl hover:bg-amber-100 font-bold text-lg">٦</button>
+            <button onclick="handleQuiz67(7)" class="p-4 bg-gray-100 rounded-xl hover:bg-amber-100 font-bold text-lg">٧</button>
+            <button onclick="handleQuiz67(8)" class="p-4 bg-gray-100 rounded-xl hover:bg-amber-100 font-bold text-lg">٨</button>
+            <button onclick="handleQuiz67(9)" class="p-4 bg-gray-100 rounded-xl hover:bg-amber-100 font-bold text-lg">٩</button>
+          </div>
+        </div>
+        <div id="quiz-feedback" class="hidden mt-6 text-center text-xl font-bold p-4 rounded-xl"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer (التذييل المعتاد) -->
+  <footer class="mt-10 pb-10 max-w-5xl mx-auto">
+    <div class="bg-white border-2 border-blue-100 rounded-3xl p-5 shadow-sm">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-full bg-white ring-4 ring-blue-100 shadow-sm overflow-hidden">
+            <img data-brand-logo alt="شعار ملتقى التعليم التفاعلي" class="w-full h-full object-contain" />
+          </div>
+          <div class="text-center md:text-right">
+            <div class="font-bold text-blue-700 text-base md:text-lg">أ/ فاطمة هزازي - ملتقى معلمي ومعلمات الرياضيات - ملتقى التعليم التفاعلي</div>
+          </div>
+        </div>
+
+        <div class="text-sm text-gray-500 text-center md:text-left">
+          تم التصميم لدعم المعلم والطالب في فهم مهارات القسمة والضرب 🎯
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ========= شعار (مدمج داخل الملف) =========
+    const BRAND_LOGO = "data:image/webp;base64,UklGRjA1AABXRUJQVlA4ICQ1AADwoACdASoAAfgAPlEijUSjoiEWWt3IOAUEtDdwuJhp616nLRnuPNjr3+A/u/7E/t/vI7EuuvLq5s/6n+E/L35p/5X/nexT+r/5L/se4B+pv6z+ul6nP7r/zfUD/P/8x+1Pu4f8D9t/c9/W/9B7Af9P/1f/19d32JP3o9gT91vTd/c/4Sf7L/yv3T+Bb9nv/z7AH//9tX+Af//q9+qX+W/nXqr8BPz/5begf418//gf7d+4X969wPLP6Z/Q+Z/8g+3P6D/B/ur7Df83+9+J/5Z/Bf8v1BfyD+Xf5b+8fup/jvjP+g7HjcP9p/xfUF9kvp3/F/uP+Y/9P+v9JT/Y/tPqV9kv9z9yP2Afz/+z/7v86f8Z7S/6x+S1517AP8z/sn/d/zn5ffTD/Rf+r/V/6793/bF+c/5j/3/6L4C/5t/bP+j/jfys+e/2V/u////d4/bf/7o2EIQg5dIEWFub36fe973ve97yT1EYjvPi8D6EDclNFX269PYxgu49n1/J9hZedB/2ta1rLpzVUtcJVuXq5RRaxbn025Zkeo0fecqlaRMKORVd6iPxQuPSzjd6QR+Cc6vFq7VnsDLm5TJe9z96P0k3BGh+mtX8GBce4laMSpU1F4eh5b66+KbNWMoMaYlz1ylkFga3R9x487PO+Vzc4P47s723EzWcXdy73otrL2PM4kKKNmi1JStMOuOBZcB1rQHmNy0vCMqBUiKplqFhRJErV5HASSCA8hqJdq9iPEDMKh8Y/ZmS73WS1bgcuxSU+e9TkDInKztKTKg8Z92SNEGo+SK/kCDbToBsmVCl5yd0a92Nc0HMirpgXG6GnK8r/tVBWgi8OrX5TARce42zpW8VTHBQI1v1tgs6+WJLIrvb9hei3S94U2lUyTBGnsOW8eJD9s9oOsU6LQoGyPr5zI1SM/yVaaEdXxHz6IkpSyNkyNKUCjpXv9Tvgsl0QXQ33Vd7McL85WvBy2wkFS/K7rnocXiHDkWq+b2gpkfkZKpqRkB7l1psGsyPK59rXEBY3YnoIpK/Kbc+Jp3lL5wPXM8o3w453TKIYdlDfZzSN5zlqm3cZeJ49egDpMSs5VK0lY+xzJLY94+vNQbO6N6D17HRds/p9gSAjw33tLuq1VRKvTnMD4xcuk751wqRgbOcHUmqYgyH+U0AwNHnqgeXyaK3bWsmm3j2bC+yW26KyApBfOw97W0cWr4pBKZQvpvRoFOyrjCNWN+GzSN3dmD9fFXse1fFlQHWcldUeH0FIm/uQIEA0fHAx/GVcsK7Hfr4i9t/SBqZOWjV0baNTec2yDuveqkL1x3+Zg5tSLUxyS/tLwQoSpaKdMuvnaex79WvpqUbp48ePC2s/MyISE8ehqd1SUYqovB6lT/gvTPE4IpqlQtKeDtsfH7JtGCJSYqN9I7jnmWAxsVd8afOKBhoKsMjrd9dHPAaDK9L41GDNeyFFf58fTm4pkQAhANJS7oRueOogOG3wphcpwjntOQU7QQKNaklukbPuPNsYwRN3zv7Afr46UpnwQMYvcVC+HkojUeY+lvphc2weo+X25GJuDT7KdJoiSos8QlhZdap40ebtDc3MEksy3ZCb0D5vY6WE97xR28Kb0C2GLrS6T/yuPNPgHehAQ0IvxNtZBp5erbQrUcJfpFf/PtG2xjCMmc61v+xL3ve+pxsW5nbbY4dKxC5rKLwBPadCPr2773BJSlKUpSlKUbyM2/hjGMYpgAA/v+goASip0AZ7DnFt8FK5M5Fg4ip7xbK+SMZzpag3v7IbhcJEo7gZOia69gAAfd50aZte1vBaTtsAkKCQjisZgUFgsHO+W5g3h4DZzAtZf2Gevu/IIn0K1jhmWR+a2/ByojiciCbbkOlJDtCZ5SHBi36Q7d+JkC0vQEzAcP/it8x+rOPbX1OaWucGc80WlmMf6VjuujGgr3iFgxv4D9HPm78QbbK7ug6VoWORo5hWdmr69JdVAWelJMCfGEmD/MD5HK4rWvXhUCluO87vnhC+AMysUtNCCHYVnESIG5Sm6DRtatcuC9w1TO/VuiHMpZEVwfH8VRcJaxw2NJT8OdwUMz8ZUSP5zuY6tP02qIM32SyCNFqwxYibq27xxI7oup+JTfNExzsLetqCq7BgLAupweqa+Z1U2EmqLey4yaUoS2PZ6bu2Bgoey6YTuQ5SwVJorlGVNbqEmPwCymvt7fmhcq17Ltp8clTwq3JBTPf+ow7kG1EmuCHEw/sI+mEMRYAGyT9iFO/8moZN70+fzVFnxJI6/9adrAYa6dqV/r2Xo2hstX7BYLwE31R/fzOFQB6b1dHlc5Ax9SCVmqi+Gh1Dsp74U3a8H4Lr6oIVftRHIx8yE8NckniMw/U029sUnEmW88OFdwGZ4QHHYA8JpEp0zPox4M5zU9DKv23DKq0W8sVBLXsFh1D80FL5gQsrHloV30fht8oWkJVNH2J114cG75s8zyKXp7gMbHVXvrDCf/e4raMAHKz9IGvRnUq7W6rnosB62hZh1l5GDWYRr67jYYQYreZzIc6r1l17wSR8dXRe7fgWRlQjVCVdtxGkmp/ho2Uczk0CBAAO/GNRJXYd+iqWZ2yub17cayGGG2s8mtsWr/wHNipeCvHVBw3WGT9iqz6stx8p6rrJNsHRgHS6jBG3dk/q6xPNqUWeo+dIg+plKfgIhDbQAFh2WAReuGj3vHgXoo8cyI+fXr0Ukccmkh2y9FeZi240hvNjY5DLT/MY3kQ9BokEuR+mX0/kwEZgGiXdvo3IwFlX6yLUGjV8itz5jApsfnOAIMuidjAVsLar6NyFyje1gXNGGrNmw9OXxKL+nnjRR/rDc3v1QiBhNtmmh/K/BWMhQbp5nL41WjYL4ojAAYoYA/qran5tA/39ThLY0lrw8IPu+YvBzWMEvn4wxYsM5cIlM/pDqTSK8wY6wPU3Bd21l6tpZ5m+8ZmMz5NEmWpHLfAjIUIxlKCRUTIV5uP9BK6Nv/QnL/JZHDnCxnSGyv5pcBAqYK3TFmwjhIgeFDz96i1nF7J7nU7kQn9wXJBAvQURog55KCg8P4E4ssPBKP/1uCbeAZqy+KpGD4xZ6ns+Mgni+8dCm1zpLK76dP09b91GkXtTlIXjQt65F9Ft6X0Q9Gako+fe7VL3YsAsj0ulhDml5eseL9Pt0CkzF6qgvw/kaCmLZi0ciud5bZZumaWmiK3nffEAPeg3FXHDcMPsllruAf29oxiPefDwS/w9TOhmaY78dw0RaI8mYGxSpVAHGf0fbtN/PbJeOTO7ZpSt0le9SRnpvAmmxMKuVJKYLjnri4BFBoH2gPdL7H+Apl17x4Yh0QuVurGjHYaVo7QYIQdoImYqaL8/tUesAXer/iXz4Wi4Kyb7Uv0Fm5a0QpkNCrdnmnyxph2x76czBL1lCsipYbTa95X1KCZu20Xb7eIpOu/HK51Y8Zz/HQuKNj2oOiOz+yauUJXX4/jRd5elXR5FWtDUdURqlamAkS1Hq/D40Xxq7aWxHbBPaeFy/ds9+LrZtBPF/nV5K6wh03oqQWkamsbWoo95PHKt1qVxLkAbcXhvM4mvi5D+OxIayU+hjZxjrDYhFrCxU7CQqC9W87m+Q1wukj6GuR9iLe8aXO7VtJYW1CB0rXVq2qxQ5TCCzFmRB3yKVfvf71bYtjLE3klJ1YX+9a3izcLiCPFeio1Q0JSgltcqmHeCgE0W5QKDdC8HSKdBBv2WOsq7YhJuvE7uy3TmksHQqyHbSASttQKge6lR7fZUbKcoUxk+oevbWtkyBr3jtkM8hqcbQniHt8uAKHEUwNb1KSsVGEbdrHruGy8NbghySogVRc/KXmHS38TEtRbZaTfXd/7xR2xhjazTbvTuFqGt4uitUOES7F7MndUT3yHCC6TKJRk//L7We1E0/CbIER6jSqYhoLcGt7ZbTkTPOCQprJcFZmSZzh4CbdOm7koz+8VYYScPbSqn/8kcsRWuTBSizeWsz+Ok2fB57+hL700mfUVd3qTDqwVQcrL1aVnSJD0BxLkjIpKZMx+Pl1nESq0ysLEpn8NGQ4XbgEnKyuwD1R5wK0WlYJaevGdTnoTr4Q4m5lsdsDnaTh4JTqGyt/g00e+HLsQnzaGQzys26gLyKE1o0tn/2/S2xRJ+M1fgvs4ggkPhMcG0rGg3PzJWlerkDT8+XDW1x5MFvIaPaTMbsyBOeBT/shYJqu5UwrqGza9N/44ti6NMI4FNoSfIxSwsqRDAXQTRXvKeKPpNj3qVJbYpJDZSikl3J4gRGBcOd6+BiubggQuj+xsXEWQC+Dq5sz+emRgD5ot3KIqmPD5mvpAp+HFhQLTo4NVD7B1+NMBlyvma7j3mXbEXKfXlRCqtP/D+2T1CD7d7RuX0tXZM24zFwZIwkjAZxusT42EexB6lKxWUFwj2hEKLf0bQ3lxQ1hV3t8hClNY7OzVopCbtBXm/7QiCDburugSxeXTuKfrMKm0A5Lln4OtI04S10z7RjBUKaFpke6Xu6tCJdqq+9ZcVy+8p/iR8XKmZv047YXLlm00uf3FNcg8wXAYUqq/Jw+MWb2ALbeuJOWacGGYgIDG/ifXVLIuKwfgcLQBepYjhC0HaJso7ScfV3eIRUr8fAASfg7pjsmrRLdN6ee0XYC9VJyBC0eNSM2czHD8n706fslIh/rAPiVRVn5BzPrgV7pbu7BoyrbHVCKWlSnDCtOZaCapw4474psyvMiLq5UZFpXdUUrJX8g3IhH3AHRPJ2jtJ39hbyWhqS6t3QUJIbD7KMaSsJ2KDvIdeFq3tMqOSUjkMxfXWAxqhFLpA4A/YZs5p0tCVzBDoKyy/QoOQsYwyL7COVR3fkInjj5Rgv4QwBkHx8aGgCU/pwZudA9g9TDLxiauJS0bDY8sl58l6XJpw3EPCiHMt4keMI79w63ntc9kHqUhTnyKG3bvfjXHC7DFk+fG2AVklFhfxGYNckuNGHO+8oEB+vLbLBEyUCIn+xxrIS7P2LwJH19hzaY6vP24ninA5k0lkPd/zb5K2Q4TK3Rnh5aNYmP9yeKdxV7f21sATAwGUSyi9KxrC9Xn+IwkK3G4G0Y3ksn1JEfHoqbleo154z/BcCG+fpv1+LU/vUk5VRm1vsaxQvL32oPE9BQRF6n0v1gOVZSbFmYAvrS8f44KrRwuiTXjWk+VgCoI7bUPYknITBNXga0FhuveW49EXwWJ9wWU00xK00s2PH+c1c0mbapWtBWLm2Yo6zp0G5i70VCIf/po00iroli/bR/Gn1tvQzwXFePXNn1pemsmkjzeM/jug+ht/aiQNNmC1nv7N993LzngBSbYNwVCf9ttSs1+ct6ky7c+93RC05y2SzgiZbzotXTyoAn+phfoj2MBrvN1TDIWXUBAcFXyiK1pG1mQeyrXG07tC0YwQ1+2kpLUeIa0pkD/IYWP4KicgHVT4sDYJJ+ptilaMZ4X1GXgBns03rCwDDu8oPGuk0OCdJvKcZ4YsEzPvs7HcAaVVoaMYX2tHJdr2TxPXf6Vfsg3/pLqPzX2U91dG8wcXv1k3loP/Cnf255II2zRfwCalkDZUsFylEekna2WusiGvK831GtJdTj4Z8/72eJ7aIPQy2UxZ+KQSY6XaAQP3u2bxiOVpfRTk63w+7ZoWwzsqDHNVJBkpCIIhDqTiqDYHeuqXp3IOgPrB4nlDNwwa2YHz3qO9nDAfbqdtDqDHhnCCsmVBkfmrzXyTMK1WgykGXS18p79ErNpaC6bKazBzpUcSydYqnACqyzPXEX3j+fqrG+InVihJHJ1O3rRJl000n4mIFs+4ZgWGM7qfkcu8rC8LHNM2Z7E7o6S84mZY69jDf1iKTKN7QOd2OoLUlualSDeKBREDC+f9rvGxWJJ8ZRV5hP4Uv9LIXjA+qWuIziOZacFL7J16b2ekioOT3FL+WkpUA4iBvr35Aohwh6RuErJxQRMW+fhY3rl2EuxoiQb09ZdQY5++yElifnBT66fZPWB7PEA6xciGxJlSOf+uIavtiXKLA7oX2YLC0pOYScMumsJFjsLLrHzBIKb/Qgrm4MZZeKgmeXp7eaTqB8CaYc/8ZNlpy5s1PW1VGllngHi43MsBBQdwsOLwzuZiggtjdY64daJQ3CR89ed6S/HK8naTszvBJvnk8VSYh54+5tTRSQFxBh0UutYxuFrSAFkgk3w4tgxRWoByDoAijEV2ZuW+BHZlaC7srpa2HUtWG67gwP1JrqgzWwZNAbw7ZbVM3bNw5oFSs53WJAVB9w/dcI2Vms767tMUn/Q8bQ3w+X2o8UK7MKzoJjwTZOaaI15OFpoy8wUjo5MNRaKXUXnbevqla3YoG3zQe/Q0/wFcUOM/kV5omGwXWoJOYeN6EdTbE6uSgVvx6msRwT8Rn9ZeaIV8raL8452NQqYkXTblYvCqgwfr83Jin1T1tkuOkXGsIbglcX0LykvotYjwKk11UQxKoIUI6NennWdIu72AD96LbeiwozYEXnHprfFV5BEeKC08A7QwgAz/gCIzf4+RaMi0sog6Lza3/addOcnDuQ754JKphkyeRJqhjNz/BIbTdYDA4z+83Z7xdGvy7PGMlcBU00paH356x6jq7nP0Yo9KJYFj14sflvuK+YuvdtfmNKpvFd6KkvegDoNlsnlNmI61w6FiwKOv67auBCbKbbg+r39QiMl2nO10G6koqwIAjzc5Nq0eJA5PXW5Bvjo3Ten4iGhb4WxPPTDcNDSJtm1DbuxSkvOr3dHuOYCPwrvFB7xDAWkr1EtOqJlMvXeMnPSGqjNVmbOlTEYUt4TD2gRICEU0XDOECCftHyGi1SG90P7bgEvGVzu03s3D6E2oNzcbBeux74/D97lh/R7LD6sXFxb55DJJDmaK4JWvAtYR0er+y7OCJ/rxEoIB4T1jIMuNi4s7saLViTMiscfjU+03I5XSlWAkZqTSqhAbrrtnakjCP47U+myO2GZhfeAlenLPsV8Dym0N3l5hmjOPQ6+EKv8RSdEGPYLr1jF94jFi/1E/2nspdl78aVhbuMABaUu4dBpSvdXvceApy4XYs7z/N9oy0yPJn4J/0aCUfhmhGaS/gfS9cMTGBihDLaAINNPtn7MsTMmM4XHDu8VEfatlaH5bnTOgA7EGIs09xhpDpIBn72MpcXNSYsRxt0dmUtfJrHjH7KH2W00oG5rjo6vNBaufJV1kEIuoX5gZSXkQeT2cdrhRO0kacCetRFXaPNipvqcyaXBUYQcx/+xHdi48QigaNO/cLBlCpI2FPj3V33jbi3xpQzNBohFWgSUwYIFEnJp3XGPe8vR8KXcF1bwSIsQZID7ps1cmunJN1TKXFq5m0dsV1LYyEsYiqooWUNsQMTAAgzorS5/ZwktQtM+Ih+iULtDbgqZ2933vJ+o0oPeSxfdgzl1ALwPCoYSoONqx6X0pogLpaIRZfbzJxbfF40hM5NiVMk/viJu4KzpgUj9w/3Gz0Nny7RQGHQBv9qCvwcbM6mTKWd/Y9UceVEMiXNWqIG/xP2+5t5VJIpxf+naKZ/+TF/H8DYC8xzzU4V4vJuTTZoNUCvWM8r4iwlLoRtNoSX4n+I8g7axvq/+fHVKWtqVRFjnCCWykd+TRV8kpNy96Gv/H1l97Ycod9Hsq5ELRrrrQrV/m/YSLcGZLB6Choskh0gtH85u6yohcWig9WAMQVw/XBI6moaHwNzNgB07eWy31NtNguKkh/lAUO3wrqr+x7LmUCoQ+odvg6lhvGWER+Dejk7PD4XkgHcocu4XoHMpDzP2sh6AueZkJo2OLJoVwEEUcrXuTZSWL+GyG7wdwLl7pejY1BQFW05SQKN/N26n0+f11c0AouoxM71WI9CfLnN6IqfF6E2iip5dljZDQii4CBgeM4n5pD7W56yEdiCic/drH6eg0+7S8eRFIiQJgYIdZhwcaHoAG8odMHleldrc0sDla5+pBzUEOKoVQF2aI1WxGhBDNFE+ARo+wLisxLWMpte+KbfMp9bnDTPChnmV1+EFp/7MXqAvPe4m/30uhRwGjX+qnIF45ZjaLzwM1qUE6PG8mtxc3jWc6xiW2iJ7SNPNcoopwhGXZG0u9LcUbtlQU88phGi1xQ1GbldDrqWcX0l1D6xv2ImzidsnIZbrXK9TFu1NY4tid2h8NybxPtPtIe69U4bGp5NOHMWuNfUgv6KcOTM7WmzGsd6MINDaCK8UGf0zUi5SiQ9S5Ir3bWEELIk6IsOXusjZTrJRoPM+g2FnDtxsPFAer2tYBIcfuxr/IKhurjujzCwnqsR2mU+6obv6x5VvPjpUZsbCJzaNH5mDT7qD+jcs+/6JH+1kGkAILPXziIBqrxoLndbpvtttEYR2Or2k/i1nwM/xBjUuIFAYtWjVdp3DKZ5G6qBK5CzRmm9CQptr6FBp4YP9yt+NAJYXYc4pTe3C0OZRMe06X9+bSqBVvYgKEsDr5wJifBD4n5ONvrHBgDjb3uYWMBi7c4h0oND0I1h7TAA1sboKUSH43x0qbfeTNpvl3THRfQoQpVICBEnyYqxvJd/8PEDQF7clrN0dl0+06eyvVTt29MPia6mI+ic395QqYRR/zDXgts+r93JYnlAmdOnqmqsv9dlh6SK7U4GudkzDxHw+M1fsjh4VLNUflbLG/68n6Dqktp9yetFH9566gkDHzqpf+gpC3wmH3y0QICaa5sdeteY/TAJ1TYBl4D4PVVAT8uAvaSV/qlKjumVc7E4OGh5SST17n/LMld8gjG6O9FxDyW6SwF8emfZRRsuc0PWibJgZpXIpvE7/0Ys3fO6H2bLAAeIPQcWXa2k9m2nt8GEgq/ZpNwcXHYRDwKz81iRoc20rI6mOoTF2v7XBYv8qrEyLvoA31i5bDSWcLqEb4DWN/1hFiuYCsda+QLmH9QP9+rgenNs/j9VVGkwphuNPA4cDV/OTAi7NLgIg0yX3vFW2SSPMijObtMSNHKitIdNI6Kzxh6fUZH5kTI7Ypxui0CkNo1YO+ydrdG28RZVBPme6vZjiF5Ig3kdYkiNyv/2IPuESSIFPRWIwaQnYuraMsGGrWnjfaT96W1JD2GF6W4XE5jdF5YfgnRE6+g4AFS6plaSfCV+Qs2t9rx7Xv7VNm8fHeP8yT36BTIs9ZllJFMsYd64DYircsE4o5ROlTXk2/THztLmTETzv8jNa9r/AECkYNgsz/4Akv8Bv15sEWnG1p1A9uG1Z8kdKUCPGlGIvuTenJAWCn8RWT0P4+csKdcaIMgJVMaJ+mUi4RZmNCVnQoFdI8bh2PKMlHHEeFyRtLWkEyeY0uvzLMUUqjrVBt70+p3yFqhFxrYX92puHeKk5CNPthDIVgDgtO/bnjySlLS4Ksdv7mlNnWvNaOm98vwxH74oGkpfPrnqTZvm+tSvt4KZk2nFDuXQUmaDLbsCAa0hyfYxHMJYACGWzfnW+ng4Aml32nM9HG0/78t2Bcz99hk8Pb1LPmE4XpmEbOymhspsT4mNV0HAxOD/I2M1rBVmLpV/X/06VyTMygjCNBalTS/kqCfRCDwrPlVGDLnVg1ZA5RPxCcLUUoIJYoyue1d7QHBqDzRjqNQGbzKaV0z+BMgQlWOoOxUnvxKkxUxDD+pKD/1XnsJHRmDOIDGgFbl1WkUlF8owDEjR6bd2//3wrQj3c5dSlBsIWldCvwc/DffiACZSamc4v7PuqtCiksEwszeS8Rt997BMPjq5PNTV0xDY8SHQ5yljs4n54i/rGA5ojJTHTeSWL2/UdxLzytuYe/445fqx8CHZ92/G18g2IJDZekl2OApqXbSI2WYhC6+3UDSN16kmw2QnGkGyQ+N/4sSXuvNI10YdRbbn2ObXeXGrpOfXNitbZWGdF8v6k3lZu+SatPAmlBt6EzBdNhJg3aiu+drzBo21xadDbNBdmgVqSME/xdtna8Clcw6KArY76D4cMnOSy5shwqorY0uRhaTUR6RKwz4Qb8Kqxosh02s9oHJG5MlupXk1MGpf6N1f4qwDNlAzVki6ni2xbVwp5wikJ6Y2FMydQQvqNV2NFTLO/PqdwklNjDWPUuZgeiwDYRoAgNhC2SjXrGtHSCCQgwZ3Kh3onhBC2OcwY6B78pacLUO2BgPvglobE3C0UaHx3kN5Y9SzCNQ8cYiFbF2k2oNqxmrRCr78wrmF1TRFDte1qbXFAyNOS0UJ87idwbalijOqyoxXuLd7OR93v+D0ECdiGmmc75rJi8R6xcQYh5mCgT/sy8iB/akulphpRRmmDr55yPimZQF9huDk1FO+aob0kCCka7mawwTLrV8hGj6dc2R5EzjQTXxVZQgLVKgHmFdKYN68Z4GbYGAnC2p2MneErDvQHKh2RmHgLXPm37JhdHN8emNbcQsPvjc8zN4OUvpIqoDPmMOSixWA2kFlGnN9T1v5P5ENLEoI2z4HJgoyKZ5H4f2s1l00ktJ2aU0R5YMIrpKVaWpGsX3WqyzLy+q+vjMJ16+DQ9HFOWJz1CHiSlngBHcxyHzn3X7BXRm+f0vv2kg0L3h00ArzXSEW1d5cdSblKPnqQqvGNCZkhXI2Bba5+ITWDyCSjCnXvZxfqcAJBPWfCpRzPJZdvkGyd/FTM1zwgmQyInHCuZ56L6eN3lfbClWQRvobB4NOaSziBeBJylDWssP130t+6G9FH9jUk9IG/W0gZMJ0oAvrGne6OGNgMgTQ6p4mRM1d0Iu56CCUsADsCY8CtWff2C4PIfehibK5FYUgPxiILtX91yGDHXfcsSatgN8eCZpTF3YIGORPCsWTD9P5TPRXihdkeHfInBqY47iXGbQXPePMhxRNx0UiB2zS/+dJwUiKaaLhuNaXKZf0Ytuu8PEgVl6nm88CkOXRX+bE1++3MpWZMvrDs9RmJsP1hXvCYo+NUlNO47su1WqKhFPWWj8Gsd/2joyZ8DSXq9JbyimsFcUZsdm7ze3H5NeQaYGNzEb50K7pn2VeYNZfl5CiLFvEcIF30yIHqPd114aIbQ/WbRvjYuQNSaJz0+Xx/cz8lDgRwyPkCrwJYiiEJwBSWXaQ2L7APkT3qsfgqqb9Az/tG60E6IMJqYIlqrPc+js1zvJNgILZeZxbUq9Q9xR9W6QusQ6IZC7wQyggf5iwq5XSyLIjYogfCzXAC+a8R6Ofz0ib1P+x6yDhcboHxvfriz96ztq2KouOlrax6YDUdUzrAWLPaR9ZFD/D++2Nx4CK32OEy9TzfG2Kg+LpKxQCN6NesShgpZkybRumzOczYGrbnHq3GfYks5OOJtEj0pMwo4wRZnQpOIpAcozWOgz834TskgYclCtTdtAhqW2k0nM5njYYY9/p7Qb1xbuPRnA4hli4PFw8A7IfJWa/idIZCI58al2FNB4H283uJULfCX+dvDJJi9VA3Aa1yhh5Ty/tvwn5H2sWjQhMMVesXJpM5Lxg1O/ZbQDEfnLwmzUzJZs0fdZSPpULV7l2EnoIjqgOpKaKQYAk7h7uoShWDuB6Ay16vv2h0bGE0UhcKef18qEggx9PK9U4S3CDkVY4s+t7WwXz2QA3NwnYsMkc/mZ3UKIsgoslXqxKabqA724luDcC4FS/l2IBJjoiFdwniChRIaI2Gm/tCHoCNG0quhr/3Uo4iHkVmYdDZkOhf7FksitNkwUlUJt8FsTtvgq6vSR64kFgssoUfy0WEVLtv7ijtsyth3BAYIXcCFKz+BepDPt8YyHc3r5b0j6JF7YlWhxTT4tit3ebCyUfH17FOFLH0+5e15Xq7vo4anZMBqzYgVLM+2YrTGQE1brUeTTa66BV5p2AZVSWbTfwImVgeKXGOXFUqDoGnt/8bw8pJ9mdKWZS6F5GEJl8eaQV1/+SUibSq6e0F3/LLRAPjZ8tfUpbkSQx3+rTq+iol20kmC9RbbDQ8S1vZ2MOeMDTh2Vvewj+gB0bcj1vS+gCbMOAT+0FbFQVhNpNMq5cVO1I1vwNR70UNwmFmRxvjhDrzw/oNPUjMlu9Nf80JfAk8LQaRlJ7eiD1rVHj55rSGLB+TFbxvxzz6FJ7yB88WgRDI03XRx1ITSjHrhzvUdM+gH1Xbbqt8ONtHHaI5Zjp7A3pexhM/n3sBX26Uod8dDGvJseZWrW45KaweDna+zji+Z9o0o8odfk4evraXSz+EnsbqyZiEd7tq4H/Atex//CNNjs5/SlZ+hyQVn3EqgSxFfwuzS1W6VF5dP+7/1BGqKHpztyNWxwHt1XYfhvbpdTvrCp+WlEVhfoPT/8a+BQonkUL2unIcWXdi2985IVWVDUCyxm023XfPnrN/5NBNcSWnLkKwYtlZ33MvLSZIBLnTXgLXB4NagTNuiP/1RAH0YNE9lCrowKYBtUmXCL7bOFpBFMRLy2hQwqRP1zuynIeq1xhjov+vDWmiVqpe5dttmD1eAUzqguw9CPWka/NZbYippspHAui8CbdNGOAJ41mCpaP2VJYDwVBxu/AoriYuQfmx908UNSv9rYLAajmVX7g6D48j/CqrsWdDtVAlhNa7z82KF3fBpfn9C+CFUKg/bZOg1LbDqwLTmooN2OiX74XgyoMkFjT98/iW+K11pxgSjQ3lQlYfmsbPksFcvKVBBhlbo2KkZXCV4WIZtCjnpkrgJk3TaO7lWVyvNx1civN7KK0xBxlEAYoqovvtkQer/YOQ1FueIKb1BiQvMBJMblDYIaVBRCqYJkoPfohSvaFCJQyeVJsSSEaylI95l5jaVaBk5XLGij2z39TuMqZopfmt6CNYImrNez/JGeQl1fWcjWCEiAvnq3dM0TMfeskOddli2B5n8n5lwRuuCB6gPLWgSh3gKK+PGpwUYudekz4Mm/lWpAVFoz0R2qeorlyK/ZPd3CwNDNEL01IV0b0Jg9A3VbWZB8Z3fE+W5M3KqDpCXYnoyf0KxKxuso2Pwd1A91OAiY1jqqBNj26sgXmO/xPCoct/+JNrAA+7hE+1nuNEdhGT5DaUMqPvmH2B1aQ40qI488lp2fyJ3/Lh0I2cRwnU3MrYgdmNxMZx5XuLXnE5K6FKOH46MhayuGwptQlXUyqExAkAmAhQlMRld3G8y4qdciSre1sWdJ84D917B/vrChbfTy7cbcrl/LvVoe32WHIupqVDYlarPZ3ic7EYcBKGr9DWcblYk7T3v4h6gfJIMqYkrRN0096LyPt/bz6Rw1GD90RiiTHcXTtiJQJB1AUvtgUf49WRokq2T1aQhPim1zwAH1TPxd4v3bRlEdS1cDkoytY5DJjmzXFMlaWiaybgTS5YF0gTdm7IJLAebKeTZaOUX5x76NehgcdU0JhD1ygXdrLUBo5g0crCk2/UGwG1QRsQUwwXOO+LDq6HK8V1gWgd+MnXclPzt/k3w6F73a2U9aU9S9yuQiz6My1h9/K3+VnmfS887UK0DrNVVP1LL/VYqb/4OnbaIhsZRxWkfu2hXAZkdWsxV9vUy4ES3GUbxAZQCBz5L3wK1I0jC8ckYv8wJWGYAy1UKSCMvS2TZB893a1bS6MK5lyISFrPcpN9SwZesZ5H2ptww5BjN3qWbv+qbfO4uZb3j0YrkwsLF0TRVzc3pbwlyvHy1XrgLYHK94EQRkGIvV9e7Nt1CsrJGWjlq27jfO9ttNT17hGiBV18Xdym+xUyF1Urxy3924evLUlwD+0wYbJi2wOAKVNXGWL/E+P+ec8zNFIYE7VClh+Ln1Y9NmVUnwBbJR4z4/6GptarhHH8/7qJ3AIvDzLAaqlFXe58V+wLrjpltHXZSeM8giUc7Kwfz4Tmx9Ias1eh/kMXUpsmgKkTad5wS3tRt8Hf2PyFUqUkxH3y7JH2bBKCt11D0PFafPIwnK4txacgCpuYQXy2nzz0XCXYJXzYsrIHwmKzdfa5KzI1jiyj2TGfEolSODudtWJZeL3sV2oIV7vTbDK8mhDtS65oGIG2wt1By4s/v1snuKt+bj8TbQgTW0cwSVTUID/dTVSTBp+C1kBCB+f4rzNZlApT22dauC8HjhQXXHjkkegQQaGyPMh/QCpEz3AvwV3LQ0mg86zWMMP1X+qvLFoh2fQuYYgSA9q3VwXeEz5HpurOqJ1i9LHVVeMlVMS3r5FJMv/W1oT+K/NaVn6yjm49UolnWsEexMboQiu1cELFkgozdNh2ASNRp1AY5Xq0nKrAXfCk5ScaCeLf4UrQLwsTOVw6LZ1YDuO74CrXH8aNp8VUEl9D77RzCevRGtX5NuegOBs+LTJ8VAUxD5DwUg60RFjn7UOTyuOWuKpoHnSugUmdr+0pMcF4HR00sgoOwqADXZPyla9Wa7wRYDpOAYP60PgoqdyCrV3Qg3sq/7QgeXL9QH2at+MAbiRjB1cr/4bOPt1R6cnWXykDfp/h63G4tKjTdS/jfoRmQmuv4JeaG4YiqejC0Ilf9VFhNoTUKIVrjt/Ns5A0th042OqpXp0/IJDG6fgWjgc5NIwbQhQWwSJqptzd9CbDxJ+myGDckrDNrVZYzJds/howfnJ/yQDY1j7b1sOkck7ePBXE2CN/LJag7KPBTMSSvI3Hv4N1Dqnak2EwnW3CSHsWPCb5BvepoGkY4RVlkCin4hCjTmvxzMnoV2987e6RRoz52txTyZxqqCMP7a1IBa4JRlzXnZfO8y8h5rF659T8jxb5GFmtqIEiTfUBUquZql9byob7QpSBnF7dpFDmNlc2RVhxLaX6JsrbFwxDrYTTo3nXT6YJoGY94zm7Ubvk03CH5PCUW/KEwmGE0r3TYGuPmzye9KK4vneuNh6kXdV9UNrpjAw8wA9wjVDM/SAMc9ML8WBovC9NRSpQNLng2SxNLBPSAiRYxfdkgjtmlCBPBsvQhn11tceOe6jrPcj6LB/1/BE9hcCu6Ozg0Yin534PBd8gdLQSX0R2TIA126qOyjvEgNHiy3gqVvh9EZYumzAHG5GgZliJClxRzPRWxD/GWuSbNTnB06A23Pbh0h5xKdQ9gp94DKtoVvDE6Weogm7bY35O/yrbvlmKvZ7rsY8rIfH2mLmQrxL3lpCVxHL5fTVV8oO5mwNVS1Gig5OZy0xPozw3NB2kXnRsYGkN8G6GQvVtHRMtLgvEDvwyD9LMBrUod5nYbBidpSRj7L858DrkBnByXvwbzNZX2DdF0hYcNjF3OQOo4YuklEgINZw/uqJ0ZMS/q5JUTpQMRp3RCwwAYGFSjYjavl3aBc5Ks84u9LJPb3pnxt24Zvhpilwz7xCAVkSoWdpplAjIbmseUhvK2LCQ7GIT9zzec2LtNGMaxSLy3pfKqsXPCRaPk9eOdT7OzEoh3NcmdlhM704De0C4m6noicZe/ytpTXphBKnPSTrTlRLIrXSkf3NQDw8jhXuRcBOogaXt29jRINcZaLzZSbe5N+Kk9qJzIVjrc5aYxjgJmJGYHwgwhkdCFETInJg9Fv7RFC1fGZXoeegEQ6n8kVOTikk13wTfhKWza47iirHuVZ+PSJt9UEZIJNMS7nla/jjgCL6TvjGsTNuRvyrNgYpqL3lai3czVbs0qVpxUhM4+yzD4xJRS1o78PKGnpKsSxZvxi9QGo+/iXKNgdTUr+d0mqSIutwdfmGhgp86IB0wH1KP84CVOdjMDTwFyEjdmo752ru7wITgl71qDLBCIkY/WBQLFriUnFX6dmckN3Wo36ULBGtsCmVvnKPB+Lwz/tdcOSL8EzdkA7q0kOuS1I/Y9gvJYy42N2FXXzs4NdWwlCSqx71etqcaXx1tEOfSZb1NPuHa5ACMARyjzJeMXSpnKnk86hmoe7T+LPkMKOx4yGepi/ZuI2tCTz1R3NUbki6snB4/ZndddKbCBkFNPlTPXW2x/JVoewWy6PGymA2dTrCU71cepsKaxvehRhm1UYGUXDYffr0rIE6kNQAMdjidsJqiPfPAC/d8eNvXaJ7xShrMaHGF28+lGOPEguh2Lkp5T8614mOekrWOx4qUtZmOQ7BhSYLyArt85RiEx80g83k93RorVwQ/U5G3LE/EeGDw/1Z7pVRbgPQwHQaBeBkGvuCgfT5ThOvEQ7fNeLpZeOGvBxMC9nuEbqTR8sLX5tsc07OR69rXrpOFb0oAS5jNJXs5z2Y2jzWjgk0cUkQCFgEwtYqNltOiCdQYnBdbfdy2xR09aJa6XezyWRZ2W6jcASWPQRlRrtjtJFMf/qs6W9oHMeLVxhSnc9bocMi021Ux3CYBs0/9or2DNncsBXVhVz/90zvSb+m5skAD/eCxYBSyMFS2sKU58zaoQLiV5w+pgLZnjNygg4Q60WVDs7CLhPqs3R0W+2sy/tTuzASTh8WYwmPMeqJMPAncQKlFT0i9qhCe8NF6UkF47IpCbqPqyclQmQN6gbSLfn6auesgtdgcsLEb+6c00uSOgo0xQgZ0r3/jVChR3+gdLSnMD+qyP0LWBKjvFmaO7GL2nVY1XsWuzTe1Suf8Ay013OnXQaoR6G2GuzsBK/cw17DYsaoGHztVQCqUzU8S34+ihzREwx/qrTSop8EAOExbx9rUiJKIeVZQ8gG36i3rlCmXCH/kvKSONUGJTf/Q4kGPVZ4HwQI0nG/XKwZPcbQsnIgb4y9cSh8Vqut3AncdyB89/J+hrCUOZjw+HZ3JOn8MeKJ/ZMWeotUQEoZIJ5qXaZ2uLm39AMy0+/oNCBnq+Gbd2nOWyd1MtALOgIUS+rsW84hxSIllbsAUsz1ZHP8G3kEq/kaXArigVSF4johiC0eJTxBIS3xOfMTIbhifDWk1AHVfMaF2SHvdKCgXqoLQ14mG3pf1GB6zlfJo4voIz3MbRsBnu3XeB0YxHgzFC1Ri9lK28tetP2N5H8F7KkEcOkByydPcF13MezMKdUS0IWgV/7bx6Upf0t1y1DkFeZDAdDa+xeAtlQiq3wiTQaZT4pXLAMy9ulGqAAAYJsIIoQAOUnI6Lj4uVVkC//xEnrph4HHYdzqwIcXnuE+REEWnIKFz1AcjW/kEDRT66CL4UPgqHu6Kjt/dYxd7f/BieXF8LJ0oU0yr0scU+YZRiOhC5h5YnJDeAAE3+0GtcZAC1PiDcpn2OVfRWW8egfB3Qs/zOQNTI7cdHr22tjEuxBWbzMe24RT7mhN/StsuGhh40Lt8z9IREVnMrBl6btotiS7rQiN4AvkzsnvxsdzWiHmy9uN2owzPgZcD7N/pftGmRsDxaZruFERj3dHtcvV6nlsDgyyqLvA4t9/m5jyYfm8NEH6ftxL5fCZY+QcSk1QO3K/dXt3vglZp21fqZe0c+9SetH+RwvOADiKDhujpAJA+Ug7hyz3aGorqsfJKbCTU5J5Sz5UpktzLWfm6yn/z6mXUhzwX1vq+uxaJ44zpPjcslVJxBEFtRbMYNID5c/Ky5mDTbdv4EqR4Po4SRLJTgQZVVJX9ywuk26gws220R8aM2CIiNlZVyK1Prc2liVw48P9jappDL0t2+QUvBc9a9VYOd2hvtQUO8/crH9+UXU6+3Fl54kkZP3VkLfniEXiELvWQsNFLfXQXs4Lyj8eQWUg3J7OnGYdwITEkgPYMkf74422anSbUHn2pCn/2p0KBdsPKif4QCbsRRIdxFMokxBEPhNwbfsK43sd6Tx7Hm9krP9UZC++wXic0sU9CDueGffw/urXAh6gbwPOVYYzkN+f0uNU7LWJIkKWkzqPBMcNHUwVeHHosuqugazwlLy/f67pDoa79gK8Bv6DYwhh26DdqE5C5BM2BoMyq5Ze5KB7ekSbn4l/j1Ht+IJZMdPDyDC07+wOukuRl+AXMSL5gsy45yGQJQXogfi5u8IBQyw05JxYu2gHYSgAAW1eqS7y5rniQMbV8Fzm651rth7s7SSb/oQrpmePd9evLFZOsMDN1AEPy32sOH1naL9RgFpsXopnNXkAaiUAp4OaHemn4y7qR4JrAGdr8ef6bc1gH3Fa33f20S77C9I2BPQ1KbaTA4S387J+vpsFA4DlffluuOE4XcKMAP4fWV3uUKqT6yugiiZA18z6TGX/nmRGNYOH+UiSvGP5ykMmykUCr/xmw/H4M+V4TTNpk8/rXtRGr6EGYdo+pMCZEmVhIdTZ391x4qKyEkWpCClHTVu8RHz57UBZAro1VP3qebbD72jyzeJLt+n8zcjq0jAMK48YoPq7zEWiDeSeT9vFJ7T0dISXgNSeMuozTdl9zVVG5pN2Cm9bsgkjZGOMwQeAAAF5MBIwZAAAAAA==";
+    document.querySelectorAll('[data-brand-logo]').forEach(img => {
+      img.src = BRAND_LOGO;
+    });
+
+    // =========================
+    //  أرقام عربية + قبول الإدخال عربي/إنجليزي
+    // =========================
+    const AR = "٠١٢٣٤٥٦٧٨٩";
+    const FA = "۰۱۲۳۴۵۶۷۸۹";
+
+    function normalizeNumber(value) {
+      return String(value || "")
+        .trim()
+        .replace(/[٠-٩]/g, d => String(AR.indexOf(d)))
+        .replace(/[۰-۹]/g, d => String(FA.indexOf(d)))
+        .replace(/[^\d]/g, "");
+    }
+
+    function toArabicIndicFromWestern(westernDigits) {
+      return String(westernDigits).replace(/\d/g, d => AR[d]);
+    }
+
+    function arabicizeInput(input) {
+      const entered = normalizeNumber(input.value);
+      input.value = entered ? toArabicIndicFromWestern(entered) : "";
+    }
+
+    function convertDigitsInTextNodes(root = document.body) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: (node) => {
+          if (!node.parentElement) return NodeFilter.FILTER_REJECT;
+          const tag = node.parentElement.tagName;
+          if (["SCRIPT","STYLE","NOSCRIPT"].includes(tag)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      let node;
+      while ((node = walker.nextNode())) {
+        node.nodeValue = node.nodeValue.replace(/[0-9]/g, d => AR[d]);
+      }
+    }
+
+    // =========================
+    //  Module Switcher
+    // =========================
+    function setActiveModule(moduleId) {
+      document.querySelectorAll('.module-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== ('module-' + moduleId));
+      });
+      document.querySelectorAll('.module-btn').forEach(btn => {
+        const active = btn.dataset.module === moduleId;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================
+    //  Module (٣-٤) Tabs
+    // =========================
+    function setActiveTabM34(tabId) {
+      document.querySelectorAll('.m34-tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== tabId);
+      });
+      document.querySelectorAll('.m34-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleCardAnswer(el) {
+      const answer = el.querySelector('.answer');
+      const isHidden = answer.classList.toggle('hidden');
+      if (!isHidden) {
+        answer.classList.add('correct-answer');
+        setTimeout(() => answer.classList.remove('correct-answer'), 650);
+      }
+    }
+
+    function checkAnswerM34(input, correctAnswer) {
+      const hint = input.nextElementSibling;
+      const entered = normalizeNumber(input.value);
+      const correct = normalizeNumber(correctAnswer);
+
+      // اعرض دائمًا بالأرقام العربية في الحقل
+      input.value = entered ? toArabicIndicFromWestern(entered) : "";
+
+      // تنظيف
+      input.classList.remove('border-red-300', 'border-green-500', 'bg-green-100', 'correct-answer');
+      input.classList.add('border-green-200');
+
+      if (entered && entered === correct) {
+        input.classList.remove('border-green-200');
+        input.classList.add('border-green-500', 'bg-green-100', 'correct-answer');
+        hint.classList.remove('hidden');
+        setTimeout(() => input.classList.remove('correct-answer'), 700);
+      } else if (entered) {
+        input.classList.remove('border-green-200');
+        input.classList.add('border-red-300');
+        hint.classList.add('hidden');
+      } else {
+        hint.classList.add('hidden');
+      }
+    }
+
+    function revealTableM34(btn, value) {
+      const v = normalizeNumber(value);
+      btn.innerText = v ? toArabicIndicFromWestern(v) : value;
+      btn.classList.add('text-orange-600', 'font-bold', 'text-xl', 'bg-orange-100');
+      btn.classList.remove('bg-white');
+    }
+
+    // =========================
+    //  Module (٦-٧) Tabs + Logic
+    // =========================
+    function showTab67(tabId) {
+      document.querySelectorAll('.m67-tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.m67-btn-tab').forEach(el => el.classList.remove('active'));
+
+      document.getElementById('content67-' + tabId).classList.add('active');
+      document.getElementById('tab67-' + tabId).classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function createNetwork() {
+      const grid = document.getElementById('network-grid');
+      if (!grid) return;
+      grid.innerHTML = "";
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'w-4 h-4 rounded-full bg-green-400 shadow-sm';
+        grid.appendChild(dot);
+      }
+    }
+
+    function toggleById(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function handleQuiz67(val) {
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700');
+
+      if (val === 7) {
+        feedback.innerText = "بطل! إجابة صحيحة ✅ لأن ٧ × ٦ = ٤٢";
+        feedback.classList.add('bg-green-100', 'text-green-700');
+      } else {
+        feedback.innerText = "حاول مرة أخرى! تذكر جدول الضرب ❌";
+        feedback.classList.add('bg-red-100', 'text-red-700');
+      }
+    }
+
+    function checkTables67() {
+      const inputs = Array.from(document.querySelectorAll('#module-m67 input[data-answer]'));
+      let total = 0, correct = 0;
+
+      inputs.forEach(inp => {
+        total++;
+        const entered = normalizeNumber(inp.value);
+        const ans = normalizeNumber(inp.dataset.answer);
+
+        inp.classList.remove('border-green-500','bg-green-100','border-red-300','bg-red-50','correct-answer');
+        if (entered && entered === ans) {
+          correct++;
+          inp.classList.add('border-green-500','bg-green-100','correct-answer');
+          setTimeout(() => inp.classList.remove('correct-answer'), 700);
+        } else {
+          inp.classList.add('border-red-300','bg-red-50');
+        }
+      });
+
+      const fb = document.getElementById('m67-table-feedback');
+      const c = toArabicIndicFromWestern(String(correct));
+      const t = toArabicIndicFromWestern(String(total));
+
+      fb.classList.remove('hidden', 'bg-green-100','text-green-700','bg-red-100','text-red-700','bg-amber-100','text-amber-800');
+
+      if (correct === total) {
+        fb.classList.add('bg-green-100','text-green-700');
+        fb.innerText = `أحسنت! نتيجتك: ${c} من ${t} ✅`;
+      } else if (correct > 0) {
+        fb.classList.add('bg-amber-100','text-amber-800');
+        fb.innerText = `ممتاز! نتيجتك: ${c} من ${t} — حاول تكمل الباقي 💪`;
+      } else {
+        fb.classList.add('bg-red-100','text-red-700');
+        fb.innerText = `حاول مرة أخرى 😊 نتيجتك: ${c} من ${t}`;
+      }
+    }
+
+    // =========================
+    //  Init
+    // =========================
+    document.addEventListener("DOMContentLoaded", () => {
+      // digits in visible text only
+      convertDigitsInTextNodes(document.body);
+
+      // module buttons
+      document.querySelectorAll('.module-btn').forEach(btn => {
+        btn.addEventListener('click', () => setActiveModule(btn.dataset.module));
+      });
+
+      // m34 tab buttons
+      document.querySelectorAll('.m34-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setActiveTabM34(btn.dataset.tab));
+      });
+
+      // default tab/module
+      setActiveModule('m34');
+      setActiveTabM34('m34-tab1');
+
+      // init 6-7 network
+      createNetwork();
+
+      // arabicize any pre-filled input values inside module 6-7
+      document.querySelectorAll('#module-m67 input').forEach(inp => arabicizeInput(inp));
+    });
+  </script>
+</body>
+</html>
